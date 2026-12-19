@@ -10,6 +10,8 @@ export default function Home() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  const [deleteErrorMessage, setDeleteErrorMessage] = useState("");
+  const [deletingProductId, setDeletingProductId] = useState(null);
   const searchText = useProductStore((state) => state.searchText);
   const selectedCategory = useProductStore(
     (state) => state.selectedCategory
@@ -93,6 +95,58 @@ export default function Home() {
     setErrorMessage("");
   }
 
+  async function handleDeleteProduct(product) {
+    if (
+      deletingProductId !== null ||
+      !window.confirm(`Delete "${product.name}"? This action cannot be undone.`)
+    ) {
+      return;
+    }
+
+    setDeletingProductId(product.id);
+    setDeleteErrorMessage("");
+
+    try {
+      let response;
+
+      try {
+        response = await fetch(
+          `/api/products?id=${encodeURIComponent(product.id)}`,
+          { method: "DELETE" }
+        );
+      } catch {
+        setDeleteErrorMessage(
+          "Unable to reach the server. Please try again."
+        );
+        return;
+      }
+
+      let result;
+
+      try {
+        result = await response.json();
+      } catch {
+        setDeleteErrorMessage("The server returned an invalid response.");
+        return;
+      }
+
+      if (!response.ok) {
+        setDeleteErrorMessage(
+          result && typeof result.error === "string"
+            ? result.error
+            : "Failed to delete product."
+        );
+        return;
+      }
+
+      setProducts((currentProducts) =>
+        currentProducts.filter((currentProduct) => currentProduct.id !== product.id)
+      );
+    } finally {
+      setDeletingProductId(null);
+    }
+  }
+
   return (
     <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10 lg:py-12">
       <header className="border-b border-slate-200 pb-6">
@@ -132,7 +186,18 @@ export default function Home() {
             {errorMessage}
           </p>
         ) : (
-          <ProductList products={filteredProducts} />
+          <>
+            {deleteErrorMessage && (
+              <p className="py-2 text-sm text-red-700" role="alert">
+                {deleteErrorMessage}
+              </p>
+            )}
+            <ProductList
+              deletingProductId={deletingProductId}
+              onDeleteProduct={handleDeleteProduct}
+              products={filteredProducts}
+            />
+          </>
         )}
       </section>
     </main>

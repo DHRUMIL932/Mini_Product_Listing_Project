@@ -1,4 +1,8 @@
-export default function ProductList({ products = [] }) {
+export default function ProductList({
+  products = [],
+  onDeleteProduct,
+  deletingProductId = null,
+}) {
   return (
     <section
       aria-label="Products"
@@ -17,6 +21,9 @@ export default function ProductList({ products = [] }) {
               <th className="px-6 py-3 text-right font-medium" scope="col">
                 Price
               </th>
+              <th className="px-6 py-3 text-right font-medium" scope="col">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
@@ -24,7 +31,7 @@ export default function ProductList({ products = [] }) {
               <tr>
                 <td
                   className="px-6 py-10 text-center text-slate-500"
-                  colSpan={3}
+                  colSpan={4}
                 >
                   No products found.
                 </td>
@@ -56,6 +63,22 @@ export default function ProductList({ products = [] }) {
                     <span className="tabular-nums text-slate-900">
                       {Number(product.price).toFixed(2)}
                     </span>
+                  </td>
+                  <td className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 px-0 py-0 sm:table-cell sm:px-6 sm:py-4 sm:text-right">
+                    <span className="text-xs font-medium text-slate-500 sm:hidden">
+                      Actions
+                    </span>
+                    <button
+                      aria-label={`Delete ${product.name}`}
+                      className="w-fit rounded-md border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                      disabled={deletingProductId !== null}
+                      onClick={() => onDeleteProduct(product)}
+                      type="button"
+                    >
+                      {deletingProductId === product.id
+                        ? "Deleting..."
+                        : "Delete"}
+                    </button>
                   </td>
                 </tr>
               ))
