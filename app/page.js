@@ -16,6 +16,7 @@ export default function Home() {
   const selectedCategory = useProductStore(
     (state) => state.selectedCategory
   );
+  const sortOrder = useProductStore((state) => state.sortOrder);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -89,6 +90,19 @@ export default function Home() {
 
     return matchesName && matchesCategory;
   });
+  const sortedProducts = [...filteredProducts];
+
+  if (sortOrder === "price-asc") {
+    sortedProducts.sort(
+      (firstProduct, secondProduct) =>
+        Number(firstProduct.price) - Number(secondProduct.price)
+    );
+  } else if (sortOrder === "price-desc") {
+    sortedProducts.sort(
+      (firstProduct, secondProduct) =>
+        Number(secondProduct.price) - Number(firstProduct.price)
+    );
+  }
 
   function handleProductAdded(product) {
     setProducts((currentProducts) => [...currentProducts, product]);
@@ -195,7 +209,7 @@ export default function Home() {
             <ProductList
               deletingProductId={deletingProductId}
               onDeleteProduct={handleDeleteProduct}
-              products={filteredProducts}
+              products={sortedProducts}
             />
           </>
         )}
