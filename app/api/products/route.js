@@ -101,3 +101,50 @@ export async function POST(request) {
     );
   }
 }
+
+export async function DELETE(request) {
+  const rawId = new URL(request.url).searchParams.get("id");
+
+  if (!rawId || !/^[1-9]\d*$/.test(rawId)) {
+    return Response.json(
+      { error: "A valid product ID is required." },
+      { status: 400 }
+    );
+  }
+
+  const id = Number(rawId);
+
+  if (!Number.isSafeInteger(id)) {
+    return Response.json(
+      { error: "A valid product ID is required." },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const result = await pool.query(
+      `DELETE FROM products
+       WHERE id = $1
+       RETURNING id, name, category, price, created_at`,
+      [id]
+    );
+
+    if (result.rowCount === 0) {
+      return Response.json(
+        { error: "Product not found." },
+        { status: 404 }
+      );
+    }
+
+    return Response.json({
+      message: "Product deleted successfully.",
+      product: result.rows[0],
+    });
+  } catch (error) {
+    console.error("DELETE /api/products failed:", error);
+    return Response.json(
+      { error: "Failed to delete product." },
+      { status: 500 }
+    );
+  }
+}
