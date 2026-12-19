@@ -13,7 +13,7 @@ export default function FilterBar({ categories = [] }) {
   );
 
   return (
-    <div className="grid gap-4 rounded-lg border border-slate-200 bg-white p-5 sm:grid-cols-2">
+    <div className="grid gap-4 rounded-lg border border-slate-200 bg-white p-4 sm:grid-cols-2 sm:p-5">
       <div>
         <label
           className="mb-1.5 block text-sm font-medium text-slate-700"

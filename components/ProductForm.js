@@ -99,7 +99,7 @@ export default function ProductForm({ onProductAdded }) {
 
   return (
     <form
-      className="space-y-4 rounded-lg border border-slate-200 bg-white p-5"
+      className="space-y-4 rounded-lg border border-slate-200 bg-white p-4 sm:p-5"
       onSubmit={handleSubmit}
     >
       <div className="grid gap-4 sm:grid-cols-3">
@@ -173,7 +173,7 @@ export default function ProductForm({ onProductAdded }) {
       )}
 
       <button
-        className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         disabled={isSubmitting}
         type="submit"
       >

@@ -94,19 +94,19 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:py-12">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+    <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10 lg:py-12">
+      <header className="border-b border-slate-200 pb-6">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
           Mini Product Listing
         </h1>
-        <p className="mt-2 text-slate-600">
+        <p className="mt-2 text-sm text-slate-600 sm:text-base">
           Browse products or add a new item to the list.
         </p>
       </header>
 
       <section aria-labelledby="add-product-heading" className="space-y-4">
         <h2
-          className="text-xl font-semibold text-slate-900"
+          className="text-lg font-semibold text-slate-900 sm:text-xl"
           id="add-product-heading"
         >
           Add product
@@ -116,7 +116,7 @@ export default function Home() {
 
       <section aria-labelledby="products-heading" className="space-y-4">
         <h2
-          className="text-xl font-semibold text-slate-900"
+          className="text-lg font-semibold text-slate-900 sm:text-xl"
           id="products-heading"
         >
           Products
