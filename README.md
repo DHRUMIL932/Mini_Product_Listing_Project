@@ -60,7 +60,7 @@ mini-product-listing/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/DHRUMIL932/Mini_Product_Listing_Project.git
 cd mini-product-listing
 ```
 
